@@ -1,0 +1,125 @@
+/* Estilos Visuales Personalizados */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    color: #f8f9fa;
+    background: linear-gradient(45deg, #0f0c29, #302b63, #24243e); /* Fondo espacial profundo */   
+    min-height: 100vh; /* Cambiado a min-height para permitir scroll en móviles */
+}
+
+/* Añade esto al inicio de tu body */
+body {
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Esferas de luz ambientales */
+body::before, body::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(102, 126, 234, 0.15);
+    filter: blur(80px);
+    z-index: -1;
+    animation: moveLights 15s infinite alternate;
+}
+
+body::before { top: 10%; left: 10%; }
+body::after { bottom: 10%; right: 10%; background: rgba(131, 58, 180, 0.15); }
+
+@keyframes moveLights {
+    from { transform: translate(0, 0); }
+    to { transform: translate(100px, 50px); }
+}
+
+/* La tarjeta de Bootstrap reemplaza al .contenedor */
+.card {
+    border-radius: 24px !important;
+    background: rgba(255, 255, 255, 0.03) !important; /* Casi transparente */
+    backdrop-filter: blur(20px) saturate(180%); /* El secreto del cristal */
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    padding: 2rem;
+}
+
+/* Ajusta los textos dentro de la tarjeta para que brillen */
+h2 {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    letter-spacing: 1px;
+}
+
+label {
+    color: #cbd5e1 !important; /* Gris claro azulado */
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* Personalización del botón primario de Bootstrap */
+.btn-primary {
+    background: #667eea !important;
+    border: none !important;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #5a67d8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Estilo para los inputs cuando tienen el foco */
+.form-control {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: white !important;
+    border-radius: 12px !important;
+    transition: all 0.3s ease;
+}
+
+.form-control::placeholder {
+    color: rgba(255,255,255,0.3) !important;
+}
+
+.form-control:focus {
+    background: rgba(255, 255, 255, 0.1) !important;
+    border-color: #667eea !important;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.4) !important;
+}
+
+/* Animación de entrada */
+@keyframes fadeInScale {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Estilo para los mensajes de alerta */
+.alert {
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.password-wrapper .form-control {
+    padding-right: 45px !important; /* Espacio para el ojito */
+}
+
+#togglePassword {
+    user-select: none; /* Evita que se seleccione el emoji como texto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 0 5px;
+}
+
+#togglePassword:hover {
+    opacity: 1 !important;
+    transition: 0.3s;
+}

@@ -1,0 +1,61 @@
+-- 1. Tabla de Usuarios (Ajustada con Roles)
+CREATE TABLE IF NOT EXISTS usuarios (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    correo VARCHAR(150) NOT NULL UNIQUE,
+    contraseña VARCHAR(255) NOT NULL,
+    rol ENUM('admin', 'usuario') DEFAULT 'usuario', 
+    fecha_registro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- 2. Tabla de Salas  
+CREATE TABLE IF NOT EXISTS salas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    ubicacion VARCHAR(255) NOT NULL, 
+    capacidad INT NOT NULL 
+);
+
+-- 3. Tabla de Reservas 
+CREATE TABLE IF NOT EXISTS reservas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    id_usuario INT NOT NULL,
+    id_sala INT NOT NULL,
+    fecha DATE NOT NULL, 
+    hora_inicio TIME NOT NULL, 
+    hora_fin TIME NOT NULL, 
+    estado ENUM('activa', 'cancelada') DEFAULT 'activa', 
+    -- Relaciones (Claves foráneas)
+    FOREIGN KEY (id_usuario) REFERENCES usuarios(id) ON DELETE CASCADE,
+    FOREIGN KEY (id_sala) REFERENCES salas(id) ON DELETE CASCADE
+);
+
+
+INSERT INTO salas (nombre, ubicaciOn, capacidad) VALUES 
+('Laboratorio de Redes', 'Piso 1, Ala Norte', 24),
+('Auditorio Principal', 'Planta Baja, Acceso A', 120),
+('Sala de Juntas B', 'Piso 2, Ala Sur', 15),
+('Taller de Hardware', 'Sótano, Pasillo 3', 30),
+('Sala de Videoconferencias', 'Piso 3, Centro', 12),
+('Espacio Coworking', 'Piso 1, Ala Este', 40),
+('Laboratorio de Software', 'Piso 2, Ala Norte', 20),
+('Sala de Grados', 'Piso 4, Torre A', 60),
+('Aula de Diseño', 'Piso 1, Ala Sur', 25),
+('Cómputo Avanzado', 'Sótano, Ala Oeste', 18);
+
+
+<?php
+// db.php
+$host = "localhost";
+$user = "root";
+$pass = "User.sede"; // Tu contraseña de XAMPP
+$db   = "REGISTRADOS";
+
+$conexion = new mysqli($host, $user, $pass, $db);
+
+if ($conexion->connect_error) {
+    die("Error de conexión: " . $conexion->connect_error);
+}
+// No cerramos la conexión aquí, se usará en los otros archivos
+?>
+
